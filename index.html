@@ -1,0 +1,27 @@
+
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Lucia ❤️</title>
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Arial;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden}
+#app{text-align:center;max-width:850px;padding:20px}
+button{background:#ff4f93;color:#fff;border:0;border-radius:30px;padding:14px 30px;font-size:20px;cursor:pointer}
+canvas{position:fixed;inset:0}
+.fade{animation:f 1s}@keyframes f{from{opacity:0}to{opacity:1}}
+</style></head><body><div id="app"></div><script>
+const app=document.getElementById('app');
+const pages=[
+`<h1>❤️ أهلاً لوسيا ❤️</h1><p>عندي شيء صنعته خصيصًا لك.</p><button onclick="next()">ابدئي</button>`,
+`<h2>قبل كل شيء...</h2><p style="line-height:2">قد لا أكون أفضل شخص في التعبير، لكنني أردت أن أصنع لك صفحة تبقى ذكرى جميلة.<br><br>ابتسامتك جميلة، ووجودك يصنع فرقًا، وأتمنى أن ترسم هذه الصفحة ابتسامة على وجهك. 🌹</p><button onclick="next()">التالي</button>`,
+`<h2>سؤال صغير</h2><p>هل أنتِ مستعدة للمفاجأة؟</p><button onclick="count()">مستعدة ❤️</button>`
+];
+let i=0;function next(){i++;app.innerHTML='<div class="fade">'+pages[i]+'</div>'}
+app.innerHTML=pages[0];
+function count(){let n=3;app.innerHTML="<h1 id=t style='font-size:90px'>3</h1>";let s=setInterval(()=>{n--;if(n>0)t.textContent=n;else if(n==0)t.textContent='❤️';else{clearInterval(s);heart();}},1000);}
+function heart(){document.body.innerHTML="<canvas id=c></canvas>";let c=document.getElementById('c'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+let pts=[];for(let k=0;k<2200;k++){let a=Math.random()*Math.PI*2;let hx=16*Math.sin(a)**3;let hy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));pts.push([hx*18,hy*18]);}
+let m=0;function d(){x.fillStyle="#000";x.fillRect(0,0,c.width,c.height);x.save();x.translate(c.width/2,c.height/2);for(let j=0;j<m&&j<pts.length;j++){x.fillStyle="#ff4f93";x.font="10px Arial";x.fillText("I love you",pts[j][0],pts[j][1]);}
+if(m<pts.length)m+=20;
+x.fillStyle="#fff";x.textAlign="center";x.font="bold 42px Arial";x.fillText("أحبك لوسيا ❤️",0,20);
+x.restore();requestAnimationFrame(d)}d();}
+</script></body></html>
